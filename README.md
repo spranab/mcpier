@@ -20,7 +20,7 @@ Public directories (mcp.so, Smithery) don't help — your secrets aren't in them
 
 - **One manifest, one source of truth.** YAML on your homelab describes every MCP you use — transport, runtime, which secrets it needs.
 - **Secrets stay on the server.** AES-256-GCM encrypted at rest. CLI fetches them only when writing a client config, over an authenticated channel. Optional file-backed master key (`PIER_MASTER_KEY_FILE`) for Docker/K8s secret mounts.
-- **Multi-client output.** Writes `~/.claude.json`, Cursor's `mcp.json`, Codex's `config.toml`. More on the way.
+- **Multi-client output.** Writes `~/.claude.json`, Claude Desktop's `claude_desktop_config.json`, Cursor's `mcp.json`, Codex's `config.toml`.
 - **Gateway for remote-eligible MCPs.** Pier spawns the MCP subprocess on your homelab and fronts it over SSE. Clients put ONE URL entry in their config; secrets never touch the client. Dodges the 8-server timeout by design.
 - **Built-in marketplace.** Subscribed to the official MCP Registry out of the box — namespace-authenticated entries (`com.stripe/mcp`, `io.github.*`). Plus curated feeds for community servers. Plus `pier install-git <url>` for anything else.
 - **Self-hosted, open source, MIT.** Your homelab, your keys, your network. No SaaS tier.
@@ -87,7 +87,10 @@ pier install-git github.com/spranab/some-mcp --sync claude-code
 | `pier install <name>` | Install from a subscribed catalog (interactive prompts) |
 | `pier install-git <url>` | Install from a git repo or raw `pier.yaml` URL |
 | `pier sync` | Pull manifest + secrets and write client configs (default: claude-code) |
-| `pier sync --clients claude-code,cursor,codex` | Sync to multiple clients at once |
+| `pier sync --clients claude-code,claude-desktop,cursor,codex` | Sync to multiple clients at once |
+| `pier activate <name>` | Pin an MCP to always-on in your user profile |
+| `pier deactivate <name>` | Exclude an MCP via your user profile (wins over formula triggers) |
+| `pier profile show` / `add <kind> <value>` / `remove <kind> <value>` | Manage `~/.config/pier/profile.yaml` (`kind` is `always`, `never`, or `include_tags`) |
 | `pier secrets list` | List secret keys stored on the server (not values) |
 | `pier secrets set <key> <value>` | Store a secret (encrypted at rest) |
 | `pier backup -o <file>` | Download JSON bundle (encrypted DB + manifest) |
@@ -191,10 +194,13 @@ Published on npm as [`mcpier`](https://www.npmjs.com/package/mcpier). Images on 
 Pier manages MCP servers. These are MCP servers worth pointing it at — all from the same author:
 
 - [yantrikdb-mcp](https://github.com/yantrikos/yantrikdb-mcp) — persistent cognitive memory for agents; the memory survives between sessions (`pip install yantrikdb-mcp`).
+- [yantrikdb-server](https://github.com/yantrikos/yantrikdb-server) — the same cognitive memory engine as a self-hosted Rust MCP server or HTTP cluster.
 - [saga-mcp](https://github.com/spranab/saga-mcp) — epics and stories tracked inside the agent loop instead of a separate PM tool.
 - [truenas-mcp](https://github.com/spranab/truenas-mcp) — 278 TrueNAS SCALE actions behind one hierarchical tool (~200 tokens instead of ~28k).
 - [swarmcode](https://github.com/spranab/swarmcode) — real-time messaging between Claude Code instances across machines.
 - [brainstorm-mcp](https://github.com/spranab/brainstorm-mcp) — multi-round debates between several models, as one tool call.
+- [discord-mcp](https://github.com/spranab/discord-mcp) — run a Discord server from an AI assistant, 30+ actions behind one hierarchical tool.
+- [icantmarket-mcp](https://github.com/spranab/icantmarket-mcp) — browse, ask, and review on icantmarket from inside your MCP client.
 
 ## License
 
